@@ -1,303 +1,716 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-theme="obsidian">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
-    <title>Noor Al-Waqt - Accurate Prayer Time in Bangladesh | Namaz Time BD</title>
-    <meta name="description" content="Get accurate daily prayer times in Bangladesh. Noor Al-Waqt provides Fajr, Dhuhr, Asr, Maghrib, Isha time with Ramadan calendar and automatic azan system.">
-    <meta name="keywords" content="prayer time bangladesh, namaz time bd, azan time, islamic app bd">
-    <meta name="robots" content="index, follow">
-    
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="Noor Al-Waqt">
-    <meta property="og:description" content="High-performance Islamic Prayer Times & Ramadan Calendar">
-    <meta property="og:image" content="logo.png">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>NOOR AL-WAQT — Sacred Prayer Times & Quran</title>
+  <meta name="description" content="NOOR AL-WAQT V2 — Prayer times for all 64 districts of Bangladesh, Hijri & Gregorian calendar, Quran with Bengali pronunciation, live Quran radio, Qibla compass, Salah Guide, and A4 print studio." />
+  <meta name="theme-color" content="#060706" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Noor Al-Waqt" />
 
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:title" content="Noor Al-Waqt">
-    <meta property="twitter:description" content="High-performance Islamic Prayer Times & Ramadan Calendar">
-    <meta property="twitter:image" content="logo.png">
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="64x64" href="./icons/favicon-64.png" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
 
-    <!-- Mobile App Capabilities -->
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="Noor Al-Waqt">
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="theme-color" content="#080807">
-    <meta name="msapplication-TileColor" content="#080807">
-    
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@400;700&family=Inter:wght@300;400;500;600&family=Noto+Sans+Bengali:wght@300;400;500;700&family=Orbitron:wght@400;500;600;700&display=swap" rel="stylesheet">
-    
-    <link rel="stylesheet" href="style.css?v=1.0.3">
-    <link rel="icon" type="image/png" href="logo.png" />
-    <link rel="apple-touch-icon" href="logo.png">
-    <link rel="manifest" href="manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./css/styles.css" />
 </head>
 <body>
+  <!-- Decorative subtle ambient glow & sacred geometric grid -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-gold"></div>
+    <div class="ambient-orb orb-jade"></div>
+    <svg class="ambient-lattice" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <pattern id="islamicPattern" width="80" height="80" patternUnits="userSpaceOnUse">
+          <g fill="none" stroke="rgba(229,193,88,0.045)" stroke-width="0.7">
+            <rect x="20" y="20" width="40" height="40" />
+            <rect x="20" y="20" width="40" height="40" transform="rotate(45 40 40)" />
+            <circle cx="40" cy="40" r="10" />
+          </g>
+        </pattern>
+      </defs>
+      <rect width="200" height="200" fill="url(#islamicPattern)" />
+    </svg>
+  </div>
 
-    <!-- Install Prompt Overlay -->
-    <div id="install-overlay" class="install-overlay hidden">
-        <div class="install-prompt-card">
-            <img src="logo.png" alt="Logo" class="prompt-logo">
-            <h3>Install Noor Al-Waqt</h3>
-            <p>আমাদের অ্যাপটি সরাসরি আপনার ফোনে ইন্সটল করুন এবং যেকোনো সময় দ্রুত এক্সেস করুন।</p>
-            <div class="install-btns">
-                <button id="install-close" class="secondary-btn">পরে করব</button>
-                <button id="install-confirm" class="primary-btn">ইন্সটল করুন</button>
-            </div>
+  <!-- App Shell -->
+  <div class="app-shell">
+    <!-- Left Navigation Rail (shown on landscape / tablet / desktop) -->
+    <aside class="nav-rail" aria-label="Main navigation">
+      <button class="rail-brand" type="button" id="railBrandBtn" aria-label="Go to Home">
+        <img src="./icons/icon-192.png" alt="NOOR AL-WAQT crest" class="brand-logo" />
+      </button>
+      <nav class="rail-items">
+        <button class="nav-item" type="button" data-tab="quran" aria-label="Quran">
+          <svg viewBox="0 0 24 24" class="nav-icon"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 19.5A2.5 2.5 0 0 0 6.5 22H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15Z"/></svg>
+          <span>Quran</span>
+        </button>
+        <button class="nav-item is-active" type="button" data-tab="home" aria-label="Home">
+          <svg viewBox="0 0 24 24" class="nav-icon"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <span>Home</span>
+        </button>
+        <button class="nav-item" type="button" data-tab="salah" aria-label="Salah Guide">
+          <svg viewBox="0 0 24 24" class="nav-icon"><path d="M12 2 8 6v4l-4 3v9h6v-6h4v6h6v-9l-4-3V6l-4-4Z"/></svg>
+          <span>Salah</span>
+        </button>
+      </nav>
+      <div class="rail-bottom">
+        <button class="icon-btn" type="button" id="railAodBtn" title="Display / AOD Mode" aria-label="Display Mode">
+          <svg viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+        <button class="icon-btn" type="button" id="railSettingsBtn" title="Settings" aria-label="Settings">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="main-column">
+      <!-- Top App Bar -->
+      <header class="topbar">
+        <div class="topbar-brand">
+          <img src="./icons/icon-192.png" alt="NOOR AL-WAQT" class="topbar-logo" />
+          <div class="topbar-title-wrap">
+            <h1 class="brand-title">NOOR AL-WAQT</h1>
+            <span class="brand-sub" id="sourceStatusBadge">IFB · Aladhan Math</span>
+          </div>
         </div>
-    </div>
 
-    <!-- Orientation Suggestion Overlay -->
-    <div id="orientation-overlay" class="orientation-overlay hidden">
-        <div class="orientation-content">
-            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="rotate-icon"><rect width="18" height="12" x="3" y="6" rx="2"/><path d="M7 2h10"/><path d="M7 22h10"/><path d="M2 7v10"/><path d="M22 7v10"/></svg>
-            <p>ভালো অভিজ্ঞতার জন্য ফোনটি ল্যান্ডস্কেপ (Landscape) করুন।</p>
-            <button id="close-orientation" class="mini-btn">বুঝতে পেরেছি</button>
+        <div class="topbar-actions">
+          <button class="city-pill" type="button" id="cityQuickBtn" aria-label="Change district">
+            <svg viewBox="0 0 24 24" class="mini-icon"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span id="headerCityLabel">Dhaka</span>
+          </button>
+          <button class="icon-btn" type="button" id="aodOpenBtn" title="Display / AOD Mode" aria-label="Open Display Mode">
+            <svg viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+          <button class="icon-btn" type="button" id="settingsOpenBtn" title="Settings" aria-label="Open Settings">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+          </button>
         </div>
-    </div>
+      </header>
 
-    <!-- Cinematic Intro -->
-    <div id="intro-overlay" class="intro-overlay">
-        <h1 style="display:none;">Prayer Time in Bangladesh - Noor Al-Waqt</h1>
-        <div class="intro-content">
-            <h1 class="arabic-intro">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</h1>
-            <p class="bangla-intro">শুরু করছি আল্লাহর নামে যিনি পরম করুণাময়, অতি দয়ালু</p>
-            <div class="intro-loader">
-                <div class="pulse-ring"></div>
-            </div>
-            <button id="enter-btn" class="enter-btn">ENTER NOOR AL-WAQT</button>
-        </div>
-        <div class="particles" id="particles"></div>
-    </div>
+      <!-- Main Scrollable Viewport -->
+      <main class="main-content" id="mainScroll">
+        <!-- ==================== HOME TAB ==================== -->
+        <section class="tab-panel is-active" id="tab-home" aria-label="Home Dashboard">
+          <!-- Offline / Notice Banner -->
+          <div class="status-banner" id="offlineBanner" hidden>
+            <svg viewBox="0 0 24 24" class="mini-icon"><path d="m2 2 20 20M8.5 16.5a5 5 0 0 1 7 0M5 12.55a11 11 0 0 1 5.17-2.39M14.2 10.1a11 11 0 0 1 4.8 2.45M1.42 9a16 16 0 0 1 4.7-2.88M10.71 5.05A16 16 0 0 1 22.58 9M12 20h.01"/></svg>
+            <span id="offlineBannerText">Showing cached prayer times (offline).</span>
+          </div>
 
-    <!-- Main App Container -->
-    <div id="app-container" class="app-container hidden">
-        
-        <!-- Header -->
-        <header class="main-header">
-            <div class="logo-area">
-                <img src="logo.png" alt="Noor Al-Waqt Logo" class="app-logo">
-                <div class="app-title">
-                    <h1>Noor Al-Waqt</h1>
-                    <span class="location-badge" id="location-badge">Dhaka, BD</span>
+          <!-- Top Dashboard Grid (single column mobile, 2-col landscape/desktop) -->
+          <div class="home-top-grid">
+            <!-- Hero Sanctuary Card -->
+            <div class="card hero-card">
+              <div class="hero-top-row">
+                <div>
+                  <div class="eyebrow" id="heroGreeting">ASSALAMU ALAIKUM</div>
+                  <div class="hero-date-greg" id="heroGregDate">Loading date…</div>
+                  <div class="hero-date-hijri" id="heroHijriDate">Calculating Hijri…</div>
                 </div>
+                <button class="return-today-btn" type="button" id="returnTodayBtn" hidden>Today</button>
+              </div>
+
+              <!-- Radial Progress Ring + Countdown -->
+              <div class="hero-ring-wrap">
+                <svg class="hero-ring" viewBox="0 0 220 220" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="goldArcGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#F6E0A2" />
+                      <stop offset="55%" stop-color="#E5C158" />
+                      <stop offset="100%" stop-color="#B8922E" />
+                    </linearGradient>
+                  </defs>
+                  <circle class="ring-track" cx="110" cy="110" r="94" />
+                  <circle class="ring-ticks" cx="110" cy="110" r="84" />
+                  <circle class="ring-progress" id="heroProgressCircle" cx="110" cy="110" r="94" stroke="url(#goldArcGrad)" stroke-dasharray="590.62" stroke-dashoffset="590.62" />
+                </svg>
+                <div class="hero-ring-center">
+                  <span class="ring-eyebrow" id="heroNextLabel">NEXT PRAYER</span>
+                  <div class="ring-prayer-name" id="heroNextName">—</div>
+                  <div class="ring-countdown mono" id="heroCountdown">--:--:--</div>
+                  <div class="ring-target-time mono" id="heroNextTime">--:--</div>
+                </div>
+              </div>
+
+              <!-- Ramadan Display Card (shown ONLY during Ramadan / IFB window) -->
+              <div class="ramadan-strip" id="ramadanCard" hidden>
+                <div class="ramadan-strip-head">
+                  <span class="ramadan-badge" id="ramadanRojaLabel">Ramadan Day —</span>
+                  <span class="ramadan-note" id="ramadanOffsetBadge">BD -1d Display</span>
+                </div>
+                <div class="ramadan-times">
+                  <div class="ramadan-time-box">
+                    <span class="rt-label jade-text">SEHRI END</span>
+                    <strong class="mono jade-text" id="ramadanSehriTime">--:--</strong>
+                  </div>
+                  <div class="ramadan-divider"></div>
+                  <div class="ramadan-time-box">
+                    <span class="rt-label gold-text">IFTAR (MAGHRIB)</span>
+                    <strong class="mono gold-text" id="ramadanIftarTime">--:--</strong>
+                  </div>
+                </div>
+              </div>
+
+              <div class="hero-meta-row">
+                <span class="meta-chip" id="heroClockChip">
+                  <svg viewBox="0 0 24 24" class="mini-icon"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                  <span class="mono" id="heroLiveClock">--:--:--</span>
+                </span>
+                <span class="meta-chip" id="heroActivePrayerChip">
+                  Active: <strong id="heroActivePrayerName">—</strong>
+                </span>
+                <span class="meta-chip" id="heroQiblaChip">
+                  Qibla: <strong class="mono" id="heroQiblaDeg">277.6°</strong>
+                </span>
+              </div>
             </div>
-            
-            <div class="header-controls">
-                <button id="audio-toggle-btn" class="icon-btn" aria-label="Mute/Unmute Quran Radio">
-                    <svg id="mute-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="hidden"><path d="M11 5L6 9H2v6h4l5 4V5z"></path><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>
-                    <svg id="unmute-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+
+            <!-- Right Column: 6 Prayer Times Grid + Qibla Compact -->
+            <div class="home-right-col">
+              <div class="card prayers-card">
+                <div class="card-head">
+                  <div>
+                    <h2 class="card-title" id="prayersCardTitle">Prayer Times</h2>
+                    <p class="card-sub" id="prayersCardSub">Daily schedule for Dhaka</p>
+                  </div>
+                  <span class="source-pill" id="prayerSourcePill">Aladhan Math</span>
+                </div>
+                <div class="prayer-grid" id="prayerGrid">
+                  <!-- Populated dynamically -->
+                </div>
+              </div>
+
+              <!-- Live Qibla Compass Card -->
+              <div class="card qibla-card">
+                <div class="qibla-info">
+                  <div class="eyebrow">QIBLA COMPASS</div>
+                  <h2 class="card-title">Direction to Kaaba</h2>
+                  <p class="card-sub" id="qiblaSub">From Dhaka · West-Northwest</p>
+                  <div class="qibla-bearing mono" id="qiblaBearingBig">277.6°</div>
+                  <button class="btn-outline btn-sm" type="button" id="qiblaSensorBtn">
+                    Enable Live Compass
+                  </button>
+                </div>
+                <div class="compass-dial" aria-label="Qibla compass dial">
+                  <div class="compass-ring">
+                    <span class="cardinal c-n">N</span>
+                    <span class="cardinal c-e">E</span>
+                    <span class="cardinal c-s">S</span>
+                    <span class="cardinal c-w">W</span>
+                    <div class="compass-needle-wrap" id="qiblaNeedleWrap">
+                      <div class="compass-needle">
+                        <span class="kaaba-dot" title="Kaaba"></span>
+                      </div>
+                    </div>
+                    <div class="compass-pivot"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Inspiration Cards (Daily Quote + Quranic Ayat) -->
+          <div class="inspiration-grid">
+            <article class="card quote-card">
+              <div class="card-head-compact">
+                <span class="eyebrow" id="quoteCardLabel">DAILY REFLECTION</span>
+                <div class="mini-nav-btns">
+                  <button class="icon-btn-sm" type="button" id="quotePrevBtn" aria-label="Previous quote">‹</button>
+                  <button class="icon-btn-sm" type="button" id="quoteNextBtn" aria-label="Next quote">›</button>
+                </div>
+              </div>
+              <p class="arabic-text quote-arabic" id="quoteArabic" dir="rtl" lang="ar"></p>
+              <p class="bn-text quote-bn" id="quoteBangla"></p>
+            </article>
+
+            <article class="card ayat-card">
+              <div class="card-head-compact">
+                <span class="eyebrow" id="ayatCardLabel">QURANIC AYAT</span>
+                <div class="mini-nav-btns">
+                  <button class="icon-btn-sm" type="button" id="ayatPrevBtn" aria-label="Previous ayat">‹</button>
+                  <button class="icon-btn-sm" type="button" id="ayatNextBtn" aria-label="Next ayat">›</button>
+                </div>
+              </div>
+              <div class="ayat-surah-ref" id="ayatSurahRef"></div>
+              <p class="arabic-text ayat-arabic" id="ayatArabic" dir="rtl" lang="ar"></p>
+              <p class="bn-pronounce" id="ayatPronounce"></p>
+              <p class="bn-text ayat-meaning" id="ayatMeaning"></p>
+            </article>
+          </div>
+
+          <!-- Full-Width Monthly Calendar Card -->
+          <section class="card calendar-card" aria-label="Monthly prayer calendar">
+            <div class="calendar-toolbar">
+              <div class="cal-title-block">
+                <div class="cal-month-nav">
+                  <button class="icon-btn-sm" type="button" id="calPrevMonthBtn" aria-label="Previous month">‹</button>
+                  <h2 class="cal-title" id="calMonthTitle">Loading…</h2>
+                  <button class="icon-btn-sm" type="button" id="calNextMonthBtn" aria-label="Next month">›</button>
+                </div>
+                <p class="card-sub" id="calSubtitle">Full month timetable · Original Hijri calendar</p>
+              </div>
+              <div class="cal-controls">
+                <div class="segmented" role="group" aria-label="Calendar mode">
+                  <button class="seg-btn is-active" type="button" data-calmode="hijri">Hijri</button>
+                  <button class="seg-btn" type="button" data-calmode="gregorian">Gregorian</button>
+                </div>
+                <button class="btn-outline btn-sm" type="button" id="openIfbModalBtn">IFB 2027</button>
+                <button class="btn-gold btn-sm" type="button" id="openExportPngBtn">
+                  <svg viewBox="0 0 24 24" class="mini-icon"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+                  Export PNG / A4
                 </button>
-                <a href="display.html" id="display-mode-btn" class="icon-btn" aria-label="Open Display Mode">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20"/><path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"/><path d="M4 12V4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8"/></svg>
-                </a>
-                <button id="settings-btn" class="icon-btn" aria-label="Settings">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.38a2 2 0 0 0-.73-2.73l-.15-.1a2 2 0 0 1-1-1.72v-.51a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
-                </button>
+              </div>
             </div>
-        </header>
 
-        <!-- Settings Modal -->
-        <div id="settings-modal" class="modal hidden">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h2>Settings</h2>
-                    <button class="close-modal" type="button" aria-label="Close Settings">&times;</button>
-                </div>
-                <div class="modal-body">
-                    <div class="setting-group">
-                        <label>City</label>
-                        <div class="custom-select" data-select-id="city-input">
-                            <button class="custom-select-trigger" type="button" aria-haspopup="listbox" aria-expanded="false"><span class="custom-select-value">Dhaka</span><span class="custom-select-chevron">⌄</span></button>
-                            <div class="custom-select-menu" role="listbox"></div>
-                        <select id="city-input" class="city-select">
-                            <option value="Dhaka">Dhaka</option>
-                            <option value="Chittagong">Chittagong</option>
-                            <option value="Sylhet">Sylhet</option>
-                            <option value="Rajshahi">Rajshahi</option>
-                            <option value="Khulna">Khulna</option>
-                            <option value="Barisal">Barisal</option>
-                            <option value="Rangpur">Rangpur</option>
-                            <option value="Mymensingh">Mymensingh</option>
-                            <option value="Comilla">Comilla</option>
-                            <option value="Narayanganj">Narayanganj</option>
-                            <option value="Gazipur">Gazipur</option>
-                        </select>
-                        </div>
-                    </div>
-                    <div class="setting-group checkbox-group">
-                        <label for="bd-ramadan-toggle">Bangladesh Ramadan (+1 Day)</label>
-                        <input type="checkbox" id="bd-ramadan-toggle" checked>
-                    </div>
-                    <div class="setting-group">
-                        <label>Calendar Primary Mode</label>
-                        <div class="custom-select" data-select-id="calendar-mode-input">
-                            <button class="custom-select-trigger" type="button" aria-haspopup="listbox" aria-expanded="false"><span class="custom-select-value">Hijri (Islamic)</span><span class="custom-select-chevron">⌄</span></button>
-                            <div class="custom-select-menu" role="listbox"></div>
-                        <select id="calendar-mode-input" class="city-select">
-                            <option value="hijri">Hijri (Islamic)</option>
-                            <option value="gregorian">Gregorian (English)</option>
-                        </select>
-                        </div>
-                    </div>
-                    <button id="save-settings" class="primary-btn" type="button">Save Changes</button>
-                </div>
+            <div class="cal-legend">
+              <span><i class="dot dot-today"></i> Today / Selected</span>
+              <span><i class="dot dot-fri"></i> Jumu'ah (Friday)</span>
+              <span><i class="dot dot-sunnah"></i> Sunnah Fast (Mon/Thu)</span>
+              <span id="calSehriLegend" hidden><i class="dot dot-sehri"></i> Ramadan Sehri &amp; Iftar</span>
             </div>
-        </div>
 
-        <!-- Rotating Islamic Quote -->
-        <section class="quote-section">
-            <div id="quote-container" class="quote-container">
-                <p class="arabic-quote">...</p>
-                <p class="bangla-quote">Loading...</p>
+            <div class="cal-table-wrap">
+              <table class="cal-table" id="calendarTable">
+                <thead id="calendarHead"></thead>
+                <tbody id="calendarBody"></tbody>
+              </table>
             </div>
+          </section>
+
+          <!-- Creator Footer -->
+          <footer class="app-footer">
+            <div class="footer-watermark">✿&#x3164;"Mʙɪ&#x3164;Dᴀʀᴋ"</div>
+            <p class="footer-copy">NOOR AL-WAQT V2 · Sacred Prayer Companion</p>
+            <div class="footer-links" aria-label="Social and contact links">
+              <a class="social-btn" href="https://github.com/mbidark" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+                <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.15-1.11-1.46-1.11-1.46-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+              </a>
+              <a class="social-btn" href="https://www.youtube.com/@mbidark" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube">
+                <svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33ZM9.75 15.02V8.48l5.75 3.27-5.75 3.27Z"/></svg>
+              </a>
+              <a class="social-btn" href="https://discord.com/users/731544517542674443" target="_blank" rel="noopener noreferrer" aria-label="Discord" title="Discord">
+                <svg viewBox="0 0 24 24"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.9-1.52.07.07 0 0 0-.08.04c-.21.38-.44.87-.61 1.25a18.27 18.27 0 0 0-5.49 0c-.17-.39-.41-.87-.62-1.25a.08.08 0 0 0-.08-.04 19.74 19.74 0 0 0-4.89 1.52.07.07 0 0 0-.03.03C.53 9.05-.32 13.58.1 18.06a.08.08 0 0 0 .03.06 19.9 19.9 0 0 0 6 3.03.08.08 0 0 0 .08-.03c.46-.63.87-1.3 1.23-2a.08.08 0 0 0-.04-.11 13.1 13.1 0 0 1-1.87-.89.08.08 0 0 1-.01-.13c.13-.09.25-.19.37-.29a.08.08 0 0 1 .08-.01c3.93 1.79 8.18 1.79 12.06 0a.08.08 0 0 1 .08.01c.12.1.25.2.37.29a.08.08 0 0 1-.01.13c-.6.35-1.22.65-1.87.89a.08.08 0 0 0-.04.11c.36.7.77 1.37 1.22 2a.08.08 0 0 0 .08.03 19.83 19.83 0 0 0 6.01-3.03.08.08 0 0 0 .03-.06c.5-5.18-.84-9.68-3.55-13.66a.06.06 0 0 0-.03-.03ZM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42s.96-2.42 2.16-2.42c1.21 0 2.18 1.09 2.16 2.42 0 1.34-.96 2.42-2.16 2.42Zm7.97 0c-1.18 0-2.15-1.08-2.15-2.42s.95-2.42 2.15-2.42c1.21 0 2.18 1.09 2.16 2.42 0 1.34-.95 2.42-2.16 2.42Z"/></svg>
+              </a>
+              <a class="social-btn" href="https://wa.me/8801317460865?text=Assalamu%20Alaikum%2C%20I%20am%20reaching%20out%20regarding%20NOOR%20AL-WAQT." target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp">
+                <svg viewBox="0 0 24 24"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.76-1.66-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35ZM12.05 2a9.9 9.9 0 0 0-8.46 15.08L2 22l5.05-1.32A9.9 9.9 0 1 0 12.05 2Zm0 18.08a8.18 8.18 0 0 1-4.17-1.14l-.3-.18-3 .79.8-2.92-.19-.31a8.2 8.2 0 1 1 6.86 3.76Z"/></svg>
+              </a>
+              <a class="social-btn" href="mailto:ooismailforajioo@gmail.com?subject=Noor%20Al-Waqt%20Feedback" aria-label="Email" title="Email">
+                <svg viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm0 2v.01L12 13l8-6.99V6H4Zm16 12V8.5l-8 6.99L4 8.5V18h16Z"/></svg>
+              </a>
+            </div>
+            <button class="btn-outline btn-sm install-pwa-btn" type="button" id="installPwaBtn" hidden>
+              Install App (PWA)
+            </button>
+          </footer>
         </section>
 
-        <!-- Digital Clock Section -->
-        <section class="digital-clock-section">
-            <div class="digital-clock-container">
-                <div class="clock-main">
-                    <span id="digital-clock">00:00:00</span>
-                    <span id="clock-ampm" class="clock-ampm">AM</span>
-                </div>
-                <div class="clock-date">
-                    <span id="clock-day">Monday</span>,
-                    <span id="clock-full-date">January 1, 2026</span>
-                </div>
-                <div class="hijri-date-small" id="clock-hijri-date">1 Muharram 1448</div>
+        <!-- ==================== QURAN TAB ==================== -->
+        <section class="tab-panel" id="tab-quran" aria-label="Al-Quran">
+          <div id="quranIndexView">
+            <div class="card quran-hero">
+              <div>
+                <div class="eyebrow">AL-QURAN AL-KARIM</div>
+                <h2 class="section-title">Read &amp; Listen with Bengali Pronunciation</h2>
+                <p class="card-sub" id="quranPronStatus">Loading 6,236 Bengali pronunciations…</p>
+              </div>
+              <button class="btn-gold btn-sm" type="button" id="resumeSurahBtn">
+                Resume Surah 1
+              </button>
             </div>
+
+            <div class="quran-toolbar">
+              <div class="search-box">
+                <svg viewBox="0 0 24 24" class="mini-icon"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                <input type="search" id="surahSearchInput" placeholder="Search Surah name, number, or meaning…" aria-label="Search Surahs" />
+              </div>
+              <button class="chip-toggle" type="button" id="bookmarkFilterBtn" aria-pressed="false">
+                ★ Bookmarks (<span id="bookmarkCount">0</span>)
+              </button>
+            </div>
+
+            <div class="surah-grid" id="surahListGrid">
+              <div class="loading-box">Loading 114 Surahs…</div>
+            </div>
+          </div>
+
+          <!-- Surah Reader View -->
+          <div id="quranReaderView" hidden>
+            <div class="reader-topbar card">
+              <button class="icon-btn" type="button" id="readerBackBtn" aria-label="Back to Surah list">‹</button>
+              <div class="reader-title-block">
+                <div class="reader-en" id="readerSurahEn">Al-Fatihah</div>
+                <div class="reader-meta" id="readerSurahMeta">Meccan · 7 Ayahs</div>
+              </div>
+              <div class="reader-ar arabic-text" id="readerSurahAr" dir="rtl" lang="ar">الفاتحة</div>
+              <div class="reader-actions">
+                <div class="font-stepper" aria-label="Arabic font size">
+                  <button class="icon-btn-sm" type="button" id="fontDecBtn" aria-label="Decrease Arabic font">A-</button>
+                  <button class="icon-btn-sm" type="button" id="fontIncBtn" aria-label="Increase Arabic font">A+</button>
+                </div>
+                <button class="icon-btn" type="button" id="readerBookmarkBtn" aria-label="Toggle bookmark" title="Bookmark Surah">☆</button>
+                <button class="btn-gold btn-sm" type="button" id="readerPlaySurahBtn">Play Surah</button>
+              </div>
+            </div>
+
+            <div class="bismillah-banner" id="readerBismillah" dir="rtl" lang="ar">
+              بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ
+            </div>
+
+            <div class="ayah-list" id="ayahListContainer"></div>
+          </div>
         </section>
 
-        <!-- Main Dashboard -->
-        <main class="dashboard">
-            
-            <!-- Today's Highlight Panel -->
-            <section class="today-panel">
-                <div class="date-display">
-                    <h2 id="english-date">Loading Date...</h2>
-                    <p id="hijri-date" class="hijri-text">...</p>
-                </div>
-                
-                <!-- Dynamic Hours Cards -->
-                <div class="hero-timers" id="hero-timers">
-                    <!-- Cards will be injected by JS based on day/month -->
-                </div>
-
-                <div class="next-prayer-display">
-                    <strong id="next-prayer-name">...</strong>
-                    <span id="next-prayer-time">--:--</span>
-                    <span id="remaining-label">Remaining: </span>
-                    <span id="next-prayer-remaining" style="font-weight: bold; color: var(--accent-gold);">--:--:--</span>
-                    <div id="tahajjud-time-display" style="font-size: 0.7rem; margin-top: 5px; opacity: 0.6;">Tahajjud: --:--</div>
-                </div>
-            </section>
-
-            <!-- Prayer Times List -->
-            <section class="prayer-list-section">
-                <h3>Today's Prayers</h3>
-                <div class="prayer-grid" id="prayer-grid">
-                    <!-- Prayer Items injected via JS -->
-                </div>
-            </section>
-
-            <!-- Prayer Calendar -->
-            <section class="calendar-section">
-                <div class="calendar-header">
-                    <div class="title-nav">
-                        <button id="prev-month" class="icon-btn" style="width: 30px; height: 30px;" aria-label="Previous Month">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
-                        </button>
-                        <h3 id="calendar-title" style="margin: 0 15px; border: none; padding: 0; font-size: clamp(0.9rem, 4vw, 1.1rem);">Islamic Monthly Calendar</h3>
-                        <button id="next-month" class="icon-btn" style="width: 30px; height: 30px;" aria-label="Next Month">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
-                        </button>
-                    </div>
-                    <div class="calendar-actions">
-                        <button id="download-png-btn" class="action-btn" aria-label="Download as Image">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                            IMG
-                        </button>
-                        <button id="download-pdf-btn" class="action-btn" aria-label="Download as PDF">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
-                            PDF
-                        </button>
-                    </div>
-                </div>
-                <div class="calendar-container">
-                    <table class="ramadan-table" id="ramadan-table">
-                        <thead>
-                            <tr>
-                                <th>English Date</th>
-                                <th>Arabic Date</th>
-                                <th>Day</th>
-                                <th>Fajr</th>
-                                <th>Dhuhr</th>
-                                <th>Asr</th>
-                                <th>Maghrib</th>
-                                <th>Isha</th>
-                            </tr>
-                        </thead>
-                        <tbody id="calendar-body">
-                            <!-- Calendar rows injected via JS -->
-                        </tbody>
-                    </table>
-                </div>
-        <div class="prayer-info-footer" style="margin-top: 20px; padding: 15px; background: rgba(255,255,255,0.03); border-radius: 10px; border: 1px solid var(--card-border);">
-            <h4 style="color: var(--accent-gold); margin-bottom: 15px; font-family: var(--font-heading); text-align: center; border: none; padding: 0;">নামাজের রাকাতসমূহ</h4>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; font-size: 0.9rem; color: var(--text-secondary);">
-                <div style="background: rgba(255,255,255,0.02); padding: 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.05);"><strong>ফজর:</strong> ৪ রাকাত <br><span style="font-size: 0.75rem; color: var(--text-dim);">(২ সুন্নাত, ২ ফরজ)</span></div>
-                <div style="background: rgba(255,255,255,0.02); padding: 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.05);"><strong>যোহর:</strong> ১২ রাকাত <br><span style="font-size: 0.75rem; color: var(--text-dim);">(৪ সুন্নাত, ৪ ফরজ, ২ সুন্নাত, ২ নফল)</span></div>
-                <div style="background: rgba(255,255,255,0.02); padding: 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.05);"><strong>আসর:</strong> ৮ রাকাত <br><span style="font-size: 0.75rem; color: var(--text-dim);">(৪ সুন্নাত, ৪ ফরজ)</span></div>
-                <div style="background: rgba(255,255,255,0.02); padding: 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.05);"><strong>মাগরিব:</strong> ৭ রাকাত <br><span style="font-size: 0.75rem; color: var(--text-dim);">(৩ ফরজ, ২ সুন্নাত, ২ নফল)</span></div>
-                <div style="background: rgba(255,255,255,0.02); padding: 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.05);"><strong>এশা:</strong> ১৭ রাকাত <br><span style="font-size: 0.75rem; color: var(--text-dim);">(৪ সুন্নাত, ৪ ফরজ, ২ সুন্নাত, ২ নফল, ৩ বিতর, ২ নফল)</span></div>
-                <div style="background: rgba(255,255,255,0.02); padding: 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.05);"><strong>জুম্মা:</strong> ১৪ রাকাত <br><span style="font-size: 0.75rem; color: var(--text-dim);">(৪ সুন্নাত, ২ ফরজ, ৪ সুন্নাত, ২ সুন্নাত, ২ নফল)</span></div>
+        <!-- ==================== SALAH GUIDE TAB ==================== -->
+        <section class="tab-panel" id="tab-salah" aria-label="Salah Guide">
+          <div class="card salah-hero">
+            <div class="eyebrow">COMPLETE SALAH COMPANION</div>
+            <h2 class="section-title">A-to-Z Salah Guide &amp; Recitations</h2>
+            <p class="card-sub">Verified Arabic, pure Bengali pronunciation, meanings, and Hanafi / Shafi'i rulings.</p>
+            <div class="pill-tabs" id="salahSubTabs" role="tablist">
+              <button class="pill-tab is-active" type="button" data-salah="steps" role="tab">17 Steps</button>
+              <button class="pill-tab" type="button" data-salah="prep" role="tab">Preparations</button>
+              <button class="pill-tab" type="button" data-salah="seq" role="tab">Sequences</button>
+              <button class="pill-tab" type="button" data-salah="recite" role="tab">Recitations</button>
+              <button class="pill-tab" type="button" data-salah="rakat" role="tab">Rakat Guide</button>
+              <button class="pill-tab" type="button" data-salah="dates" role="tab">Islamic Dates</button>
             </div>
-        </div>
-                <button id="back-to-today" class="secondary-btn hidden">Back to Today</button>
-            </section>
+          </div>
 
-        </main>
-
-        <!-- Footer -->
-        <footer class="main-footer">
-            <div class="social-links">
-                <a href="https://github.com/mbidark" class="social-icon" title="GitHub" target="_blank" rel="noopener">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-                </a>
-                <a href="https://wa.me/8801317460865" class="social-icon" title="WhatsApp" target="_blank" rel="noopener">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-                </a>
-                <a href="https://www.youtube.com/@mbidark" class="social-icon" title="YouTube" target="_blank" rel="noopener">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg>
-                </a>
-                <a href="https://www.facebook.com/mbidark" class="social-icon" title="Facebook" target="_blank" rel="noopener">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
-                </a>
-            </div>
-            <p>&copy; 2026 Noor Al-Waqt | All right reserve by "Mbi Dark"</p>
-        </footer>
+          <div class="salah-content-grid" id="salahContentArea"></div>
+        </section>
+      </main>
     </div>
+  </div>
 
-    <!-- Notification Container -->
-    <div id="notification-container"></div>
-
-    <button id="fullscreen-toggle-btn" class="fullscreen-toggle" type="button" aria-label="Enter Fullscreen" title="Enter Fullscreen">
-        <svg id="fullscreen-enter-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
-        <svg id="fullscreen-exit-icon" class="hidden" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v3a2 2 0 0 1-2 2H3"/><path d="M21 8h-3a2 2 0 0 1-2-2V3"/><path d="M3 16h3a2 2 0 0 1 2 2v3"/><path d="M16 21v-3a2 2 0 0 1 2-2h3"/></svg>
+  <!-- Mobile Bottom Navigation -->
+  <nav class="bottom-nav" aria-label="Mobile navigation">
+    <button class="bnav-item" type="button" data-tab="quran">
+      <svg viewBox="0 0 24 24" class="nav-icon"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 19.5A2.5 2.5 0 0 0 6.5 22H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15Z"/></svg>
+      <span>Quran</span>
     </button>
+    <button class="bnav-item is-active" type="button" data-tab="home">
+      <svg viewBox="0 0 24 24" class="nav-icon"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      <span>Home</span>
+    </button>
+    <button class="bnav-item" type="button" data-tab="salah">
+      <svg viewBox="0 0 24 24" class="nav-icon"><path d="M12 2 8 6v4l-4 3v9h6v-6h4v6h6v-9l-4-3V6l-4-4Z"/></svg>
+      <span>Salah</span>
+    </button>
+  </nav>
 
-    <div id="display-mode-shell" class="display-mode-shell" aria-hidden="true">
-        <iframe id="display-mode-frame" title="Noor Al-Waqt Display Mode" loading="lazy"></iframe>
+  <!-- Right-edge Docked Global Audio Pill (never shifts page content!) -->
+  <button class="audio-edge-pill" type="button" id="audioEdgePill" aria-label="Open audio player" title="Quran Radio & Audio Player">
+    <span class="eq-bars" id="audioEqBars" aria-hidden="true">
+      <i></i><i></i><i></i>
+    </span>
+    <span class="edge-label">Audio</span>
+  </button>
+
+  <!-- Global Audio Drawer -->
+  <div class="drawer-backdrop" id="audioDrawerBackdrop" hidden></div>
+  <aside class="audio-drawer" id="audioDrawer" aria-label="Quran Audio Player" hidden>
+    <div class="drawer-head">
+      <div>
+        <div class="eyebrow" id="audioModeLabel">QURAN RADIO</div>
+        <h3 class="card-title" id="audioTitle">Quran Radio</h3>
+        <p class="card-sub" id="audioSubtitle">Stream 1 · Quran Mix Live</p>
+      </div>
+      <button class="icon-btn" type="button" id="audioDrawerClose" aria-label="Close audio player">✕</button>
     </div>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-    <script src="script.js?v=1.0.3"></script>
+    <div class="audio-status-line" id="audioStatusLine">Tap play to start live stream</div>
+    <div class="audio-error-box" id="audioErrorBox" hidden></div>
+
+    <div class="audio-seek-wrap" id="audioSeekWrap" hidden>
+      <input type="range" id="audioSeekSlider" min="0" max="100" value="0" aria-label="Audio progress" />
+      <div class="seek-times mono">
+        <span id="audioCurrentTime">0:00</span>
+        <span id="audioDurationTime">0:00</span>
+      </div>
+    </div>
+
+    <div class="audio-controls">
+      <button class="icon-btn" type="button" id="audioPrevBtn" aria-label="Previous" title="Previous">⏮</button>
+      <button class="audio-play-main" type="button" id="audioPlayPauseBtn" aria-label="Play or pause">▶</button>
+      <button class="icon-btn" type="button" id="audioNextBtn" aria-label="Next" title="Next">⏭</button>
+      <button class="icon-btn" type="button" id="audioStopBtn" aria-label="Stop" title="Stop">■</button>
+    </div>
+
+    <label class="toggle-row audio-cont-row">
+      <span>Continuous auto-play (Ayah / Surah)</span>
+      <input type="checkbox" id="audioContinuousToggle" checked />
+    </label>
+
+    <div class="drawer-section">
+      <div class="eyebrow">LIVE QURAN RADIO STREAMS</div>
+      <div class="radio-stream-list" id="radioStreamList"></div>
+    </div>
+  </aside>
+
+  <!-- ==================== FAST FIRST-TIME ONBOARDING MODAL ==================== -->
+  <div class="modal-backdrop" id="onboardingModal" role="dialog" aria-modal="true" aria-labelledby="onboardTitle" hidden>
+    <div class="modal-card onboarding-card">
+      <div class="onboard-crest">
+        <img src="./icons/icon-192.png" alt="NOOR AL-WAQT" class="onboard-logo" />
+        <div class="eyebrow">WELCOME TO NOOR AL-WAQT</div>
+        <h2 class="section-title" id="onboardTitle">Quick Setup</h2>
+        <p class="card-sub">Just pick your area and prayer alerts — you're ready in seconds.</p>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="onboardCitySearch">Your Area / District (Bangladesh)</label>
+        <input type="search" id="onboardCitySearch" class="text-input" placeholder="Search district (e.g. Dhaka, Gazipur, Sylhet…)" autocomplete="off" />
+        <div class="district-picker-list" id="onboardDistrictList" role="listbox" aria-label="Select district"></div>
+      </div>
+
+      <div class="onboard-notif-card">
+        <div class="onboard-notif-info">
+          <strong>Prayer Time Notifications</strong>
+          <span class="card-sub">Browser alerts when a prayer, Sehri, or Iftar arrives while the app is open.</span>
+        </div>
+        <button class="btn-outline btn-sm" type="button" id="onboardNotifBtn">Enable</button>
+      </div>
+
+      <button class="btn-gold btn-block" type="button" id="onboardFinishBtn">
+        Start Using NOOR AL-WAQT
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== SETTINGS MODAL ==================== -->
+  <div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" hidden>
+    <div class="modal-card settings-card">
+      <div class="modal-head">
+        <h2 class="section-title" id="settingsTitle">Settings</h2>
+        <button class="icon-btn" type="button" id="settingsCloseBtn" aria-label="Close settings">✕</button>
+      </div>
+
+      <div class="settings-body">
+        <div class="field-group">
+          <label class="field-label" for="settingsCitySelect">District (64 Bangladesh Districts)</label>
+          <select id="settingsCitySelect" class="select-input"></select>
+        </div>
+
+        <div class="settings-grid-2">
+          <div class="field-group">
+            <label class="field-label" for="settingsMethodSelect">Calculation Method</label>
+            <select id="settingsMethodSelect" class="select-input"></select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="settingsSchoolSelect">Asr School (Madhhab)</label>
+            <select id="settingsSchoolSelect" class="select-input">
+              <option value="1">Hanafi</option>
+              <option value="0">Shafi'i / Standard</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="settings-grid-2">
+          <div class="field-group">
+            <label class="field-label" for="settingsThemeSelect">Theme</label>
+            <select id="settingsThemeSelect" class="select-input">
+              <option value="obsidian">Obsidian Gold</option>
+              <option value="amoled">Pure AMOLED</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="settingsAodSelect">Display / AOD Layout</label>
+            <select id="settingsAodSelect" class="select-input">
+              <option value="sanctuary">Sanctuary</option>
+              <option value="minimal">Minimal</option>
+              <option value="horizon">Horizon</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="settings-grid-2">
+          <div class="field-group">
+            <label class="field-label" for="settingsLangSelect">Language</label>
+            <select id="settingsLangSelect" class="select-input">
+              <option value="en">English</option>
+              <option value="bn">বাংলা</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="settingsCalModeSelect">Default Calendar</label>
+            <select id="settingsCalModeSelect" class="select-input">
+              <option value="hijri">Hijri (Islamic)</option>
+              <option value="gregorian">Gregorian (English)</option>
+            </select>
+          </div>
+        </div>
+
+        <label class="toggle-row">
+          <div>
+            <strong>Bangladesh Ramadan Offset (-1 day)</strong>
+            <span class="card-sub">Only adjusts the Ramadan Roja display card; never alters Hijri calendar or exports.</span>
+          </div>
+          <input type="checkbox" id="settingsBdAdjustToggle" />
+        </label>
+
+        <div class="divider"></div>
+        <div class="eyebrow">NOTIFICATIONS</div>
+        <label class="toggle-row">
+          <div>
+            <strong>Enable Prayer Alerts</strong>
+            <span class="card-sub" id="notifPermissionStatus">Permission: default</span>
+          </div>
+          <input type="checkbox" id="settingsNotifMaster" />
+        </label>
+        <div class="notif-chips" id="settingsNotifToggles">
+          <label class="chip-check"><input type="checkbox" data-notif="fajr" checked /> Fajr</label>
+          <label class="chip-check"><input type="checkbox" data-notif="dhuhr" checked /> Dhuhr</label>
+          <label class="chip-check"><input type="checkbox" data-notif="asr" checked /> Asr</label>
+          <label class="chip-check"><input type="checkbox" data-notif="maghrib" checked /> Maghrib</label>
+          <label class="chip-check"><input type="checkbox" data-notif="isha" checked /> Isha</label>
+          <label class="chip-check"><input type="checkbox" data-notif="sehriReminder" checked /> Sehri</label>
+          <label class="chip-check"><input type="checkbox" data-notif="iftarReminder" checked /> Iftar</label>
+        </div>
+        <button class="btn-outline btn-sm" type="button" id="testNotifBtn">Send Test Notification</button>
+
+        <div class="divider"></div>
+        <div class="field-group">
+          <label class="field-label" for="settingsQrUrl">Export QR Download Link</label>
+          <input type="url" id="settingsQrUrl" class="text-input" placeholder="https://github.com/..." />
+        </div>
+
+        <div class="settings-footer-actions">
+          <button class="btn-outline btn-sm" type="button" id="refreshPrayerDataBtn">Refresh Times</button>
+          <button class="btn-outline btn-sm" type="button" id="reopenOnboardingBtn">Quick Setup</button>
+          <button class="btn-outline btn-sm danger-text" type="button" id="clearCacheBtn">Clear Cache</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== A4 PRINT / PNG EXPORT STUDIO ==================== -->
+  <div class="modal-backdrop" id="exportModal" role="dialog" aria-modal="true" aria-labelledby="exportTitle" hidden>
+    <div class="modal-card export-card">
+      <div class="modal-head">
+        <div>
+          <div class="eyebrow">A4 PRINT STUDIO</div>
+          <h2 class="section-title" id="exportTitle">Calendar Preview &amp; Export</h2>
+        </div>
+        <button class="icon-btn" type="button" id="exportCloseBtn" aria-label="Close export preview">✕</button>
+      </div>
+
+      <div class="export-controls">
+        <div class="segmented" role="group" aria-label="Export theme">
+          <button class="seg-btn is-active" type="button" data-exptheme="dark">Dark</button>
+          <button class="seg-btn" type="button" data-exptheme="light">Light</button>
+        </div>
+        <div class="export-meta-label" id="exportFileLabel">NoorAlWaqt.png</div>
+      </div>
+
+      <div class="export-preview-stage">
+        <canvas id="exportPreviewCanvas" width="1488" height="2105" aria-label="A4 Calendar Preview"></canvas>
+      </div>
+
+      <div class="export-actions">
+        <button class="btn-gold" type="button" id="downloadPngBtn">Save PNG</button>
+        <button class="btn-outline" type="button" id="printA4PdfBtn">Print / Save A4 PDF</button>
+        <button class="btn-outline" type="button" id="shareExportBtn" hidden>Share</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== IFB 2027 VERIFIED SCHEDULE MODAL ==================== -->
+  <div class="modal-backdrop" id="ifbModal" role="dialog" aria-modal="true" aria-labelledby="ifbModalTitle" hidden>
+    <div class="modal-card ifb-card">
+      <div class="modal-head">
+        <div>
+          <div class="eyebrow jade-text">VERIFIED DATA · ISLAMIC FOUNDATION BANGLADESH</div>
+          <h2 class="section-title" id="ifbModalTitle">Ramadan 1448 AH / 2027 Schedule</h2>
+          <p class="card-sub" id="ifbModalSub">Loading verified timetable…</p>
+        </div>
+        <button class="icon-btn" type="button" id="ifbCloseBtn" aria-label="Close IFB timetable">✕</button>
+      </div>
+      <div class="cal-table-wrap ifb-table-wrap">
+        <table class="cal-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Date</th>
+              <th class="jade-text">Sehri End</th>
+              <th>Fajr Azan</th>
+              <th class="gold-text">Iftar</th>
+            </tr>
+          </thead>
+          <tbody id="ifbTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== AOD / DISPLAY MODE OVERLAY (3 Distinct Layouts) ==================== -->
+  <div class="aod-overlay" id="aodOverlay" data-layout="sanctuary" role="dialog" aria-modal="true" aria-label="Always-On Display Mode" hidden>
+    <div class="aod-shift-container" id="aodShiftContainer">
+      <!-- Sanctuary Layout -->
+      <div class="aod-view aod-sanctuary">
+        <div class="aod-arch">
+          <div class="aod-brand-mini">NOOR AL-WAQT</div>
+          <div class="aod-sanc-clock mono" id="aodSancClock">--:--</div>
+          <div class="aod-sanc-sec mono" id="aodSancSec">--</div>
+          <div class="aod-sanc-date" id="aodSancDate">—</div>
+          <div class="aod-divider"></div>
+          <div class="aod-next-label" id="aodSancNextLabel">NEXT PRAYER</div>
+          <div class="aod-next-val mono" id="aodSancNextVal">—</div>
+          <div class="aod-progress-bar"><span id="aodSancProgress"></span></div>
+          <div class="aod-quote bn-text" id="aodSancQuote"></div>
+        </div>
+      </div>
+
+      <!-- Minimal Layout -->
+      <div class="aod-view aod-minimal">
+        <div class="aod-min-clock mono" id="aodMinClock">--:--</div>
+        <div class="aod-min-line"></div>
+        <div class="aod-min-meta" id="aodMinMeta">—</div>
+      </div>
+
+      <!-- Horizon Layout -->
+      <div class="aod-view aod-horizon">
+        <div class="aod-hor-left">
+          <div class="aod-brand-mini" id="aodHorCity">DHAKA</div>
+          <div class="aod-hor-clock mono" id="aodHorClock">--:--</div>
+          <div class="aod-hor-date" id="aodHorDate">—</div>
+          <div class="aod-hor-next mono" id="aodHorNext">—</div>
+        </div>
+        <div class="aod-hor-right" id="aodHorTimeline"></div>
+      </div>
+    </div>
+
+    <div class="aod-hud">
+      <div class="segmented" role="group" aria-label="Display layout">
+        <button class="seg-btn is-active" type="button" data-aodlayout="sanctuary">Sanctuary</button>
+        <button class="seg-btn" type="button" data-aodlayout="minimal">Minimal</button>
+        <button class="seg-btn" type="button" data-aodlayout="horizon">Horizon</button>
+      </div>
+      <button class="btn-outline btn-sm" type="button" id="aodExitBtn">Exit Display</button>
+    </div>
+  </div>
+
+  <!-- A4 Print-Only Container -->
+  <div id="printOnlyRoot" aria-hidden="true">
+    <img id="printOnlyImg" alt="NOOR AL-WAQT A4 Prayer Timetable" />
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="./js/data.js"></script>
+  <script src="./js/qr.js"></script>
+  <script src="./js/prayer.js"></script>
+  <script src="./js/audio.js"></script>
+  <script src="./js/exporter.js"></script>
+  <script src="./js/app.js"></script>
 </body>
 </html>
